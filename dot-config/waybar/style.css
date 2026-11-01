@@ -22,6 +22,7 @@ window#waybar {
 #clock.1,
 #clock.2,
 #clock.3,
+#idle_inhibitor,
 #pulseaudio,
 #memory,
 #cpu,
@@ -55,6 +56,12 @@ window#waybar {
 #pulseaudio {
 	color: #268bd2;
 }
+#idle_inhibitor.activated {
+	color: #859900;
+}
+#idle_inhibitor.deactivated {
+	color: #839496;
+}
 #memory {
 	color: #2aa198;
 }
@@ -69,6 +76,7 @@ window#waybar {
 }
 
 #clock,
+#idle_inhibitor,
 #pulseaudio,
 #memory,
 #cpu,

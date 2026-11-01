@@ -40,7 +40,8 @@ for _, plugin_group in ipairs({ ui_plugins, completion_plugins, editor_plugins, 
     end
 end
 
-require("lazy").setup(lazy_plugins)
+-- no plugin here needs luarocks; disabling it silences the checkhealth error
+require("lazy").setup(lazy_plugins, { rocks = { enabled = false } })
 
 -- import my own custom lua files
 require("ahhh")

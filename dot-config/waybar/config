@@ -19,6 +19,9 @@
 	],
 	"modules-right": [
 		"custom/left-arrow-dark",
+		"idle_inhibitor",
+		"custom/left-arrow-light",
+		"custom/left-arrow-dark",
 		"pulseaudio",
 		"custom/left-arrow-light",
 		"custom/left-arrow-dark",
@@ -72,6 +75,16 @@
 		"tooltip": false
 	},
 
+	"idle_inhibitor": {
+		"format": "{icon}",
+		"format-icons": {
+			"activated": "Stay awake: ON",
+			"deactivated": "Stay awake: OFF"
+		},
+		"start-activated": false,
+		"tooltip-format-activated": "Idle suspend and screen blanking paused; internet can stay connected. Click to restore idle sleep.",
+		"tooltip-format-deactivated": "Screens turn off after 5 minutes idle; computer suspends after 10 minutes, disconnecting internet. Click to stay awake."
+	},
 	"pulseaudio": {
 		"format": "{icon} {volume:2}%",
 		"format-bluetooth": "{icon}  {volume}%",

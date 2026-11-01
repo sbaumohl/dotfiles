@@ -9,7 +9,14 @@ return {
         lazy = false,
     },
     {
-        "tpope/vim-surround",
+        'nvim-mini/mini.surround',
+        version = '*',
+        opts = {},
+    },
+    {
+        'nvim-mini/mini.ai',
+        version = '*',
+        opts = {},
     },
     {
         "windwp/nvim-autopairs",
@@ -48,7 +55,7 @@ return {
     },
     {
         "lervag/vimtex", -- latex plugin
-        lazy = false, -- we don't want to lazy load VimTeX
+        lazy = false,    -- we don't want to lazy load VimTeX
         init = function()
             -- VimTeX configuration goes here, e.g.
             vim.g.vimtex_view_method = "general"
@@ -59,7 +66,7 @@ return {
     {
         "mrcjkb/rustaceanvim",
         version = "^9", -- Recommended
-        lazy = false, -- This plugin is already lazy
+        lazy = false,   -- This plugin is already lazy
     },
     {
         "folke/which-key.nvim",

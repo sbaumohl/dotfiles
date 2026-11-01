@@ -9,17 +9,27 @@ ZSH_THEME="lambda"
 alias vi="nvim"
 alias vim="nvim"
 alias e="nvim"
+export EDITOR="nvim"
+export VISUAL="nvim"
 
 eval $(keychain --eval --quiet ~/.ssh/github002 ~/.ssh/id_ed25519)
 
 export GTK_THEME=Adwaita:dark
-export GTK2_RC_FILES=/usr/share/themes/Adwaita-dark/gtk-2.0/gtkrc 
 export QT_STYLE_OVERRIDE=Adwaita-Dark
 
-# NVM
+# NVM, lazy-loaded: sourcing nvm.sh costs ~150ms per shell. The newest
+# installed node goes on PATH directly so node/npm/npx and global tools
+# (codex, tsc, ...) work right away; nvm itself loads on first use.
 export NVM_DIR="$HOME/.config/nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+_nvm_node_bin=($NVM_DIR/versions/node/v*(N/nOn[1]))
+[[ -n $_nvm_node_bin ]] && export PATH="$_nvm_node_bin/bin:$PATH"
+unset _nvm_node_bin
+nvm() {
+    unset -f nvm
+    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+    [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+    nvm "$@"
+}
 
 export XDG_CURRENT_DESKTOP=sway
 export XDG_SESSION_TYPE=wayland
@@ -37,5 +47,43 @@ plugins=(
     zsh-syntax-highlighting
 )
 
+# keep completion dumps out of $HOME
+export ZSH_COMPDUMP="$HOME/.cache/zsh/zcompdump-$ZSH_VERSION"
+[[ -d ${ZSH_COMPDUMP:h} ]] || mkdir -p ${ZSH_COMPDUMP:h}
+
 source $ZSH/oh-my-zsh.sh
 export PATH="$HOME/.local/bin:$PATH"
+
+# History
+HISTFILE="$HOME/.histfile"
+HISTSIZE=100000
+SAVEHIST=100000
+setopt HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS HIST_IGNORE_SPACE SHARE_HISTORY EXTENDED_HISTORY
+
+# fzf: Ctrl-R history, Ctrl-T files, Alt-C cd
+command -v fzf >/dev/null && source <(fzf --zsh)
+
+# zoxide: `z foo` jumps to a frecent dir, `zi` picks interactively
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+
+# eza as a nicer ls
+if command -v eza >/dev/null; then
+    alias ls="eza --icons --group-directories-first"
+    alias ll="eza -l --icons --group-directories-first --git"
+    alias la="eza -la --icons --group-directories-first --git"
+    alias tree="eza --tree --icons"
+fi
+
+# yazi: `y` opens the file manager and cd's to wherever you quit it
+if command -v yazi >/dev/null; then
+    y() {
+        local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+        yazi "$@" --cwd-file="$tmp"
+        IFS= read -r -d '' cwd < "$tmp"
+        [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+        rm -f -- "$tmp"
+    }
+fi
+
+# System info on each new interactive terminal
+[[ -o interactive && -t 1 ]] && command -v fastfetch >/dev/null && fastfetch

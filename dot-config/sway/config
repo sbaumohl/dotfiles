@@ -13,18 +13,22 @@ output "*" {
 
 output DP-1 {
 	pos 0 0
+	mode 3440x1440@120Hz
 }
 
 output DP-2 {
 	pos 0 0
-	mode 1920x1080@120Hz
+	mode 3440x1440@120Hz
 }
 
 output eDP-1 {
-	pos 1920 0
+	pos 3440 0
 	scale 1.5
 	resolution 2560x1600
 }
+
+bindswitch --reload --locked lid:on output eDP-1 disable
+bindswitch --reload --locked lid:off output eDP-1 enable
 
 bar {
     swaybar_command waybar

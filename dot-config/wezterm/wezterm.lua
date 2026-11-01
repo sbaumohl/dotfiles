@@ -59,7 +59,7 @@ local FONT_FEATURES = { 'calt', 'zero' }
 
 config.font = wezterm.font_with_fallback({
     'lilex', 'JetBrains Mono', 'Symbols Nerd Font'
-}, { harfbuzz_features = FONT_FEATURES })
+})
 -- config.enable_wayland = false;
 
 -- Appearance ----------------------------------------------------------------
@@ -67,8 +67,10 @@ config.font = wezterm.font_with_fallback({
 -- Matches the tokyonight (storm) colorscheme in nvim.
 config.color_scheme = 'tokyonight_storm'
 
--- Window frame: no titlebar, still draggable/resizable from the edges.
-config.window_decorations = 'RESIZE'
+-- No client-side decorations at all: sway tiles and resizes this window, so
+-- wezterm drawing its own frame just adds a grey strip with a window button
+-- whose glyph it can't render. 'RESIZE' is what produced that strip.
+config.window_decorations = 'NONE'
 config.window_padding = {
     left = 12,
     right = 12,
