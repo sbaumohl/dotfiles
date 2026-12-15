@@ -1,0 +1,4 @@
+# Matches tokyonight in nvim and wezterm. Installed from package.toml.
+[flavor]
+dark = "tokyo-night"
+light = "tokyo-night"

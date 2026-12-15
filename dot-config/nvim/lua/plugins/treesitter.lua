@@ -33,7 +33,6 @@ return {
                 "markdown",
                 "markdown_inline",
                 "html",
-                "lua",
                 "regex",
                 "typst",
                 "svelte",

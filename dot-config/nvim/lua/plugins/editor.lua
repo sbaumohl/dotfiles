@@ -30,7 +30,8 @@ return {
             formatters_by_ft = {
                 lua = { "stylua" },
                 -- Conform will run multiple formatters sequentially
-                python = { "ruff", "isort", "black" },
+                -- ruff does both import sorting (isort rules) and formatting (black-compatible)
+                python = { "ruff_organize_imports", "ruff_format" },
                 -- You can customize some of the format options for the filetype (:help conform.format)
                 rust = { "rustfmt", lsp_format = "fallback" },
                 -- Conform will run the first available formatter
@@ -80,10 +81,4 @@ return {
             },
         }
     },
-    {
-        "j-hui/fidget.nvim",
-        opts = {
-            -- options
-        },
-    }
 }

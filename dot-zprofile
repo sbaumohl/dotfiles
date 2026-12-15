@@ -1,0 +1,14 @@
+# Login shells, including the one ly uses to start sway: export the
+# environment.d variables so sway and everything it launches inherit them.
+set -a
+eval "$(/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator)"
+set +a
+
+# One shared ssh-agent for the whole session (sway, KeePassXC, terminals,
+# ssh logins). Keychain only provides the agent; keys are loaded by
+# KeePassXC on database unlock, or by ssh itself via AddKeysToAgent.
+command -v keychain >/dev/null && eval "$(keychain --eval --quiet --ssh-allow-forwarded)"
+
+# User scripts and tools (Antigravity CLI, uv, ...). typeset -U drops dupes.
+typeset -U path
+path=("$HOME/.local/bin" $path)
